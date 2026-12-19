@@ -25,3 +25,6 @@ yarn-error.log*
 .env
 .env.*
 !.env.example
+
+weather-api/node_modules/
+weather-api/.env
