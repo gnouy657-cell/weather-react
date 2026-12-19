@@ -11,7 +11,7 @@ export default function Weather() {
 
     if (!city.trim()) return;
 
-    axios.get('http://localhost:5000/weather', {
+    axios.get('https://weather-api-aebs.onrender.com/weather',  {
   params: {
     city: city
   }
