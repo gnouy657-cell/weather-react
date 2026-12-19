@@ -11,13 +11,11 @@ export default function Weather() {
 
     if (!city.trim()) return;
 
-    axios.get('/weather', {
-      params: {
-        q: city,
-        appid: process.env.REACT_APP_OPENWEATHER_API_KEY,
-        units: 'metric'
-      }
-    })
+    axios.get('http://localhost:5000/weather', {
+  params: {
+    city: city
+  }
+})
     .then(response => {
       setWeatherData(response.data);
       setError('');
@@ -43,16 +41,16 @@ export default function Weather() {
       {error && <p>{error}</p>}
 
       {weatherData && (
-        <div>
-          <h2>{weatherData.name}</h2>
-          <p>
-            Temperature: {Math.round(weatherData.main.temp)}°C
-          </p>
-          <p>
-            Weather: {weatherData.weather[0].description}
-          </p>
-        </div>
-      )}
+  <div>
+    <h2>{weatherData.city}</h2>
+    <p>
+      Temperature: {Math.round(weatherData.temperature.current)}°F
+    </p>
+    <p>
+      Weather: {weatherData.condition.description}
+    </p>
+  </div>
+)}
     </div>
   );
 }
