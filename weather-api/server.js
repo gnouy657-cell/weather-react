@@ -45,6 +45,38 @@ app.get("/weather", async (req, res) => {
   }
 });
 
+app.get("/forecast", async (req, res) => {
+  const city = req.query.city;
+
+  if (!city) {
+    return res.status(400).json({
+      error: "Please enter a city name."
+    });
+  }
+
+  try {
+    const response = await axios.get(
+      "https://api.shecodes.io/weather/v1/forecast",
+      {
+        params: {
+          query: city,
+          key: process.env.SHECODES_API_KEY,
+          units: "imperial"
+        }
+      }
+    );
+
+    res.json(response.data);
+
+  } catch (error) {
+    console.error("Forecast API error:", error.message);
+
+    res.status(500).json({
+      error: "Unable to retrieve forecast data."
+    });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
