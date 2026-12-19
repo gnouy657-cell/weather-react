@@ -36,10 +36,6 @@ export default function Weather() {
   const [city, setCity] = useState('');
   const [weatherData, setWeatherData] = useState(null);
   const [error, setError] = useState('');
-  const [forecastData, setForecastData] = useState(null);
-    const date = weatherData
-    ? new Date(weatherData.time * 1000)
-    : null;
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -54,20 +50,6 @@ export default function Weather() {
     .then(response => {
   setWeatherData(response.data);
   setError('');
-
-  axios.get('http://localhost:5000/forecast', {
-    params: {
-      city: city
-    }
-  })
-  .then(forecastResponse => {
-    setForecastData(forecastResponse.data);
-    console.log(forecastResponse.data.daily[0]);
-  })
-  .catch(error => {
-    console.log('Forecast error:', error);
-    setForecastData(null);
-  });
 })
     .catch(() => {
       setWeatherData(null);
@@ -107,30 +89,6 @@ export default function Weather() {
     <p>Humidity: {weatherData.temperature.humidity}%</p>
 
     <p>Wind Speed: {Math.round(weatherData.wind.speed)} mph</p>
-
-    {forecastData && forecastData.daily && (
-      <div className="forecast">
-        <h3>5-Day Forecast</h3>
-
-        {forecastData.daily.slice(0, 5).map((day, index) => (
-          <div className="forecast-day" key={index}>
-            <p>
-              {new Date(day.time * 1000).toLocaleDateString('en-US', {
-                weekday: 'short'
-              })}
-            </p>
-
-            <i
-              className={`wi ${getWeatherIcon(day.condition.description)} weather-icon-app`}
-            ></i>
-
-            <p>
-              {Math.round(day.temperature.maximum)}°F / {Math.round(day.temperature.minimum)}°F
-            </p>
-          </div>
-        ))}
-      </div>
-     )}
   </div>
 )}
     </div>

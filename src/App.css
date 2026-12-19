@@ -53,30 +53,3 @@ h1 {
 p {
   text-align: center;
 }
-
-.forecast {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 15px;
-  margin-top: 30px;
-}
-
-.forecast h3 {
-  grid-column: 1 / -1;
-  text-align: center;
-}
-
-.forecast-day {
-  text-align: center;
-  padding: 10px;
-}
-
-.forecast-day p {
-  margin: 8px 0;
-}
-
-@media (max-width: 600px) {
-  .forecast {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
