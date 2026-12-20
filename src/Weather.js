@@ -37,11 +37,13 @@ export default function Weather() {
   const [weatherData, setWeatherData] = useState(null);
   const [error, setError] = useState('');
   const [unit, setUnit] = useState('F');
+  const [loading, setLoading] = useState(false);
 
   function handleSubmit(event) {
     event.preventDefault();
 
     if (!city.trim()) return;
+    setLoading(true);
 
     axios.get('https://weather-api-aebs.onrender.com/weather',  {
   params: {
@@ -55,7 +57,10 @@ export default function Weather() {
     .catch(() => {
       setWeatherData(null);
       setError('City not found. Please try again.');
-    });
+    })
+    .finally(() => {
+  setLoading(false);
+});
   }
 
   return (
@@ -71,6 +76,13 @@ export default function Weather() {
       </form>
 
       {error && <p>{error}</p>}
+      {loading && (
+  <div className="loading-dots" role="status" aria-label="Loading weather">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+)}
 
 {weatherData && (
   <div className="weather-main">
@@ -122,9 +134,9 @@ export default function Weather() {
       }}>°C</a>
     </div>
   </div>
-    </div>
   </div>
-  )}
+  </div>
+)}
     </div>
   );
 }
