@@ -6,12 +6,14 @@ import './App.css';
 export default function App() {
   return (
     <div className="App">
-      <h1>☀️ Weather Search Engine 🌤️</h1>
+      <div className="weather-container">
+      <h1>🌤️</h1>
       <Weather />
+     </div>
 
       <footer>
         <p>
-          This project was coded by Brooke and is open-sourced on{" "}
+          This project was coded by Brooke and is open&#8209;sourced on{" "}
           <a
             href="https://github.com/gnouy657-cell/weather-react"
             target="_blank"

@@ -36,6 +36,7 @@ export default function Weather() {
   const [city, setCity] = useState('');
   const [weatherData, setWeatherData] = useState(null);
   const [error, setError] = useState('');
+  const [unit, setUnit] = useState('F');
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -72,25 +73,58 @@ export default function Weather() {
       {error && <p>{error}</p>}
 
 {weatherData && (
-  <div>
-    <h2>{weatherData.city}</h2>
+  <div className="weather-main">
 
-    <p>
-      Temperature: {Math.round(weatherData.temperature.current)}°F
-    </p>
+    <div className="weather-info">
+      <h2>{weatherData.city}</h2>
 
-    <p>
-      <i
-        className={`wi ${getWeatherIcon(weatherData.condition.description)} weather-icon-app`}
-      ></i>
-      Weather: {weatherData.condition.description}
-    </p>
+      <p>
+        {new Date(weatherData.time * 1000).toLocaleDateString("en-US", {
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+        })}{" "}
+        {new Date(weatherData.time * 1000).toLocaleTimeString("en-GB", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        })},{" "}
+        {weatherData.condition.description}
+      </p>
 
-    <p>Humidity: {weatherData.temperature.humidity}%</p>
+      <p>
+        Humidity: {weatherData.temperature.humidity}%,
+        {" "}Wind: {Math.round(weatherData.wind.speed)} mph
+      </p>
+    </div>
 
-    <p>Wind Speed: {Math.round(weatherData.wind.speed)} mph</p>
+<div className="weather-visual">
+  <i
+    className={`wi ${getWeatherIcon(weatherData.condition.description)} weather-icon-app`}
+  ></i>
+
+  <div className="temperature-group">
+    <span className="temperature">
+      {unit === 'F'
+        ? Math.round(weatherData.temperature.current)
+        : Math.round((weatherData.temperature.current - 32) * 5 / 9)}
+    </span>
+
+    <div className="temperature-toggle">
+      <a href="#fahrenheit" onClick={(event) => {
+        event.preventDefault();
+        setUnit('F');
+      }}>°F</a>
+      {" | "}
+      <a href="#celsius" onClick={(event) => {
+        event.preventDefault();
+        setUnit('C');
+      }}>°C</a>
+    </div>
   </div>
-)}
+    </div>
+  </div>
+  )}
     </div>
   );
 }
