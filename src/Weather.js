@@ -32,36 +32,50 @@ function getWeatherIcon(description) {
   return "wi-cloud";
 }
 
+function formatDay(timestamp) {
+  return new Date(timestamp * 1000).toLocaleDateString("en-US", {
+    weekday: "short"
+  });
+}
+
 export default function Weather() {
   const [city, setCity] = useState('');
   const [weatherData, setWeatherData] = useState(null);
   const [error, setError] = useState('');
   const [unit, setUnit] = useState('F');
   const [loading, setLoading] = useState(false);
+  const [forecastData, setForecastData] = useState(null);
+ 
+function handleSubmit(event) {
+  event.preventDefault();
 
-  function handleSubmit(event) {
-    event.preventDefault();
+  if (!city.trim()) return;
 
-    if (!city.trim()) return;
-    setLoading(true);
-
-    axios.get('https://weather-api-aebs.onrender.com/weather',  {
-  params: {
-    city: city
-  }
-})
-    .then(response => {
-  setWeatherData(response.data);
+  setLoading(true);
   setError('');
-})
+  setForecastData(null);
+
+  Promise.all([
+    axios.get('https://weather-api-aebs.onrender.com/weather', {
+      params: { city: city }
+    }),
+    axios.get('https://weather-api-aebs.onrender.com/forecast', {
+      params: { city: city }
+    })
+  ])
+    .then(([weatherResponse, forecastResponse]) => {
+      setWeatherData(weatherResponse.data);
+      setForecastData(forecastResponse.data);
+    })
     .catch(() => {
       setWeatherData(null);
+      setForecastData(null);
       setError('City not found. Please try again.');
     })
     .finally(() => {
-  setLoading(false);
-});
-  }
+      setLoading(false);
+    });
+}
 
   return (
     <div>
@@ -108,12 +122,36 @@ export default function Weather() {
         Humidity: {weatherData.temperature.humidity}%,
         {" "}Wind: {Math.round(weatherData.wind.speed)} mph
       </p>
+      <p>
+  Coordinates: {weatherData.coordinates.latitude},
+  {weatherData.coordinates.longitude}
+</p>
     </div>
 
-<div className="weather-visual">
-  <i
-    className={`wi ${getWeatherIcon(weatherData.condition.description)} weather-icon-app`}
-  ></i>
+<div className="weather-icon-wrapper">
+  {weatherData.condition.description.toLowerCase().includes("rain") ||
+   weatherData.condition.description.toLowerCase().includes("drizzle") ? (
+    <>
+      <i className="wi wi-cloud weather-icon-app"></i>
+      <span className="rain-drops">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </>
+  ) : weatherData.condition.description.toLowerCase().includes("snow") ? (
+    <>
+      <i className="wi wi-cloud weather-icon-app"></i>
+      <span className="snowflakes">
+        <span>❄</span>
+        <span>❄</span>
+        <span>❄</span>
+      </span>
+    </>
+  ) : (
+    <i className={`wi ${getWeatherIcon(weatherData.condition.description)} weather-icon-app`}></i>
+  )}
+</div>
 
   <div className="temperature-group">
     <span className="temperature">
@@ -135,8 +173,74 @@ export default function Weather() {
     </div>
   </div>
   </div>
+)}
+
+{forecastData && (
+  <div className="forecast">
+    {forecastData.daily.slice(0, 5).map((day, index) => (
+      <div className="forecast-day" key={day.time}>
+        <div className="forecast-day-date">
+          {index === 0 ? "Today" : formatDay(day.time)}
+        </div>
+
+ <div className="forecast-day-icon">
+  {day.condition.description.toLowerCase().includes("rain") ||
+   day.condition.description.toLowerCase().includes("drizzle") ? (
+    <div className="weather-icon-wrapper">
+      <i className="wi wi-cloud weather-icon-app"></i>
+      <span className="rain-drops">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </div>
+  ) : day.condition.description.toLowerCase().includes("snow") ? (
+    <div className="weather-icon-wrapper">
+      <i className="wi wi-cloud weather-icon-app"></i>
+      <span className="snowflakes">
+        <span>❄</span>
+        <span>❄</span>
+        <span>❄</span>
+      </span>
+    </div>
+  ) : day.wind.speed >= 1 ? (
+    <div className="weather-icon-wrapper">
+      <i className="wi wi-cloud weather-icon-app"></i>
+      <span className="wind-lines">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </div>
+  ) : (
+    <div className="weather-icon-wrapper">
+      <i className={`wi ${getWeatherIcon(day.condition.description)} weather-icon-app`}></i>
+    </div>
+  )}
+</div>
+        <div className="forecast-day-temperatures">
+          <strong>
+            {Math.round(day.temperature.maximum)}°F
+          </strong>
+
+          <span>
+            {Math.round(day.temperature.minimum)}°F
+          </span>
+        </div>
+
+        <div className="forecast-day-temperatures">
+          <strong>
+            {Math.round((day.temperature.maximum - 32) * 5 / 9)}°C
+          </strong>
+
+          <span>
+            {Math.round((day.temperature.minimum - 32) * 5 / 9)}°C
+          </span>
+        </div>
+      </div>
+    ))}
   </div>
 )}
     </div>
   );
-}
+  }
