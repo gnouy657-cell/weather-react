@@ -117,12 +117,15 @@ function handleSubmit(event) {
         })},{" "}
         {weatherData.condition.description}
       </p>
+<p>
+  Humidity: {weatherData.temperature.humidity}%
+</p>
 
-      <p>
-        Humidity: {weatherData.temperature.humidity}%,
-        {" "}Wind: {Math.round(weatherData.wind.speed)} mph
-      </p>
-      <p>
+<p>
+  Wind: {Math.round(weatherData.wind.speed)} mph
+</p>
+
+<p>
   Coordinates: {weatherData.coordinates.latitude},
   {weatherData.coordinates.longitude}
 </p>
@@ -148,9 +151,15 @@ function handleSubmit(event) {
         <span>❄</span>
       </span>
     </>
-  ) : (
-    <i className={`wi ${getWeatherIcon(weatherData.condition.description)} weather-icon-app`}></i>
-  )}
+) : weatherData.condition.description.toLowerCase().includes("few clouds") ||
+    weatherData.condition.description.toLowerCase().includes("scattered clouds") ? (
+  <div className="partly-cloudy-icon">
+    <i className="wi wi-day-sunny weather-icon-app"></i>
+    <i className="wi wi-cloud weather-icon-app"></i>
+  </div>
+) : (
+  <i className={`wi ${getWeatherIcon(weatherData.condition.description)} weather-icon-app`}></i>
+)}
 </div>
 
   <div className="temperature-group">

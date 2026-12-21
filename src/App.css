@@ -193,7 +193,6 @@ footer a {
 
 .weather-icon-app {
   display: inline-block;
-  font-size: 55px;
 }
 
 @keyframes weatherFloat {
@@ -216,6 +215,7 @@ footer a {
   animation:
     weatherFloat 3s ease-in-out infinite,
     sunRotate 20s linear infinite;
+    color: #f4c542;
 }
 
 .weather-icon-app.wi-rain {
@@ -304,15 +304,42 @@ footer a {
   margin-bottom: 5px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 767px) {
   .forecast {
     grid-template-columns: repeat(2, 1fr);
   }
-}
 
-.weather-icon-wrapper {
-  position: relative;
-  display: inline-block;
+  .forecast-day:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 50%;
+  }
+
+  .weather-info p {
+    margin: 2px 0;
+    line-height: 1.2;
+    font-size: 14px;
+  }
+
+  .weather-info h2 {
+    margin-bottom: 8px;
+  }
+
+  .weather-visual {
+    gap: 3px;
+  }
+
+  .weather-icon-app {
+    font-size: 30px;
+  }
+
+  .temperature {
+    font-size: 36px;
+  }
+
+  .temperature-toggle {
+    font-size: 12px;
+  }
 }
 
 .rain-drops {
@@ -434,4 +461,92 @@ footer a {
     transform: translateX(5px);
     opacity: 1;
   }
+}
+
+.weather-icon-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.second-cloud {
+  position: absolute;
+  left: 12px;
+  top: 0;
+  opacity: 0.7;
+  z-index: -1;
+}
+
+.weather-icon-wrapper:has(.second-cloud) .weather-icon-app:first-child {
+  animation: cloudDrift 4s ease-in-out infinite;
+}
+
+.second-cloud {
+  animation: cloudDrift 4s ease-in-out infinite reverse;
+}
+
+@keyframes cloudDrift {
+  0%, 100% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+.partly-cloudy-icon {
+  position: relative;
+  display: inline-block;
+  width: 70px;
+  height: 60px;
+}
+
+.partly-cloudy-icon .wi-day-sunny {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #f4c542;
+  animation: sunBeams 3s ease-in-out infinite;
+}
+
+.partly-cloudy-icon .wi-cloud {
+  position: absolute;
+  left: 20px;
+  top: 15px;
+  z-index: 2;
+}
+
+@keyframes sunBeams {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.weather-icon-app.wi-day-sunny {
+  color: #f4c542;
+}
+
+.weather-icon-app.wi-cloud,
+.weather-icon-app.wi-cloudy,
+.partly-cloudy-icon .wi-cloud {
+  color: #66849b;
+}
+
+.partly-cloudy-icon i.wi-day-sunny {
+  color: #f4c542 !important;
+  clip-path: inset(0 0 45% 0);
+  z-index: 1;
+}
+
+.partly-cloudy-icon i.wi-cloud {
+  color: #536d82 !important;
+  position: absolute;
+  left: 20px;
+  top: 15px;
+  z-index: 2;
+  filter: brightness(0.65);
 }
