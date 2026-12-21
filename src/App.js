@@ -13,7 +13,7 @@ export default function App() {
 
       <footer>
         <p>
-          This project was coded by Brooke and is open&#8209;sourced on{" "}
+          This project was coded by Brooke Thao and is open&#8209;sourced on{" "}
           <a
             href="https://github.com/gnouy657-cell/weather-react"
             target="_blank"
